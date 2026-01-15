@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{fontspec}
+\usepackage{xunicode}
+\usepackage{xltxtra}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Page layout
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm
+}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{LaTeX Build Watch Template}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Code listing settings
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false
+}
+
+% Document metadata
+\title{LaTeX Build Watch Template\\[0.5em]\large Example Document}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This is an example LaTeX document demonstrating the LaTeX Build Watch template system. It showcases various LaTeX features including sections, mathematical equations, code listings, tables, and figures. The build system automatically compiles this document whenever changes are detected.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+This document serves as an example template for the LaTeX Build Watch project. The build system uses Docker and XeLaTeX to automatically compile \texttt{.tex} files placed in the \texttt{src/} directory.
+
+\subsection{Project Features}
+
+The LaTeX Build Watch template provides:
+
+\begin{itemize}
+    \item \textbf{Automatic compilation}: Files are rebuilt when modified
+    \item \textbf{Docker isolation}: Consistent build environment across systems
+    \item \textbf{XeLaTeX support}: Modern font handling and Unicode support
+    \item \textbf{Custom fonts}: Add fonts to the \texttt{fonts/} directory
+    \item \textbf{Simple workflow}: Just edit \texttt{.tex} files and watch PDFs appear
+\end{itemize}
+
+\subsection{How It Works}
+
+The Makefile provides several targets:
+\begin{description}
+    \item[\texttt{make all}] Builds all \texttt{.tex} files in \texttt{src/}
+    \item[\texttt{make watch}] Starts file watcher for automatic rebuilds
+    \item[\texttt{make clean}] Removes build artifacts and output files
+\end{description}
+
+\section{Mathematical Typesetting}
+
+LaTeX excels at typesetting mathematical formulas. Here are some examples:
+
+\subsection{Inline Mathematics}
+
+The quadratic formula is $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, and Euler's identity states that $e^{i\pi} + 1 = 0$.
+
+\subsection{Display Mathematics}
+
+The Gaussian integral:
+\begin{equation}
+    \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+\end{equation}
+
+The Cauchy-Schwarz inequality:
+\begin{equation}
+    \left| \sum_{i=1}^{n} x_i y_i \right|^2 \leq \left( \sum_{i=1}^{n} x_i^2 \right) \left( \sum_{i=1}^{n} y_i^2 \right)
+\end{equation}
+
+Matrix representation:
+\begin{equation}
+    \mathbf{A} = \begin{bmatrix}
+        a_{11} & a_{12} & \cdots & a_{1n} \\
+        a_{21} & a_{22} & \cdots & a_{2n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{m1} & a_{m2} & \cdots & a_{mn}
+    \end{bmatrix}
+\end{equation}
+
+\section{Code Examples}
+
+The template supports code listings with syntax highlighting:
+
+\begin{lstlisting}[language=Python, caption=Python Example]
+def fibonacci(n):
+    """Generate Fibonacci sequence up to n terms."""
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+# Generate first 10 Fibonacci numbers
+fib_sequence = list(fibonacci(10))
+print(fib_sequence)
+\end{lstlisting}
+
+\begin{lstlisting}[language=bash, caption=Build Commands]
+# Build all documents
+make all
+
+# Watch for changes
+make watch
+
+# Clean build artifacts
+make clean
+\end{lstlisting}
+
+\section{Tables and Data}
+
+Tables can be easily created in LaTeX:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|r|}
+\hline
+\textbf{Feature} & \textbf{Status} & \textbf{Priority} \\
+\hline
+Auto-rebuild & Implemented & High \\
+Docker support & Implemented & High \\
+Custom fonts & Supported & Medium \\
+Live preview & Implemented & Medium \\
+Multi-file projects & Supported & Low \\
+\hline
+\end{tabular}
+\caption{Project features and their implementation status}
+\label{tab:features}
+\end{table}
+
+\section{Usage Instructions}
+
+\subsection{Getting Started}
+
+\begin{enumerate}
+    \item Place your \texttt{.tex} files in the \texttt{src/} directory
+    \item Run \texttt{make all} to build all documents
+    \item Or run \texttt{make watch} for automatic rebuilding
+    \item Find compiled PDFs in the \texttt{out/} directory
+\end{enumerate}
+
+\subsection{Adding Custom Fonts}
+
+To use custom fonts with XeLaTeX:
+
+\begin{enumerate}
+    \item Add font files to the \texttt{fonts/} directory
+    \item Rebuild the Docker image: \texttt{docker compose build}
+    \item Use fonts in your document with \texttt{\textbackslash setmainfont\{Font Name\}}
+\end{enumerate}
+
+\section{Best Practices}
+
+\begin{itemize}
+    \item Keep source files in \texttt{src/} directory
+    \item Use meaningful filenames (e.g., \texttt{report.tex}, \texttt{thesis.tex})
+    \item Include packages at the document preamble
+    \item Leverage XeLaTeX's Unicode support for international characters
+    \item Use version control (Git) to track document changes
+\end{itemize}
+
+\section{Troubleshooting}
+
+\subsection{Common Issues}
+
+\textbf{Build fails:} Check the terminal output for LaTeX errors. Common issues include missing packages, undefined references, or syntax errors.
+
+\textbf{Fonts not working:} Ensure fonts are properly installed in the Docker image and the image has been rebuilt after adding fonts.
+
+\textbf{Watch mode not detecting changes:} Verify that files have \texttt{.tex} extension and are in the \texttt{src/} directory.
+
+\section{Conclusion}
+
+This template provides a streamlined workflow for LaTeX document creation with automatic building and Docker-based consistency. Modify this example or create new \texttt{.tex} files in the \texttt{src/} directory to get started with your own documents.
+
+For more information about LaTeX, visit \href{https://www.latex-project.org/}{latex-project.org}.
+
+\end{document}

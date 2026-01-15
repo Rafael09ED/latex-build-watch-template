@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  latex:
+    build:
+      context: .
+      target: builder
+    volumes:
+      - .:/builder:delegated
+      - ./build:/builder/build
+      - ./out:/builder/out
+    working_dir: /builder
+    command: ["/usr/bin/make", "watch-container"]
